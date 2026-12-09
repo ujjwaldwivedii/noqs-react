@@ -1,33 +1,14 @@
-import { useState, useMemo } from "react";
+import { useReducer, useMemo } from "react";
+import { cartReducer, initialCartState } from "../state/cartReducer";
 
 export function useCart() {
-  const [cart, setCart] = useState([]); // starts empty
+  const [state, dispatch] = useReducer(cartReducer, initialCartState);
+  const cart = state.items;
 
-  function addToCart(product) {
-    setCart((current) => {
-      const found = current.some((item) => item.id === product.id);
-      if (found) {
-        return current.map((item) =>
-          item.id === product.id ? { ...item, quantity: item.quantity + 1 } : item
-        );
-      }
-      return [...current, { ...product, quantity: 1 }];
-    });
-  }
-
-  function decreaseQuantity(id) {
-    setCart((current) =>
-      current
-        .map((item) =>
-          item.id === id ? { ...item, quantity: item.quantity - 1 } : item
-        )
-        .filter((item) => item.quantity > 0)
-    );
-  }
-
-  function removeFromCart(id) {
-    setCart((current) => current.filter((item) => item.id !== id));
-  }
+  const addToCart = (product) => dispatch({ type: "ADD", product });
+  const decreaseQuantity = (id) => dispatch({ type: "DECREASE", id });
+  const removeFromCart = (id) => dispatch({ type: "REMOVE", id });
+  const clearCart = () => dispatch({ type: "CLEAR" });
 
   const totalItems = useMemo(
     () => cart.reduce((sum, item) => sum + item.quantity, 0),
@@ -39,5 +20,13 @@ export function useCart() {
     [cart]
   );
 
-  return { cart, addToCart, decreaseQuantity, removeFromCart, totalItems, totalPrice };
+  return {
+    cart,
+    addToCart,
+    decreaseQuantity,
+    removeFromCart,
+    clearCart,
+    totalItems,
+    totalPrice,
+  };
 }
