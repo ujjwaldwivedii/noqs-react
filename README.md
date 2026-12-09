@@ -38,4 +38,4 @@ object, never mutating the old state. Totals use `useMemo`.
     npm run dev
 
 ## Deployment
-GitHub Pages, built and published by a GitHub Actions workflow on every push to `main`.`.
+GitHub Pages, built and published by a GitHub Actions workflow on every push to `main`.
