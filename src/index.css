@@ -197,3 +197,7 @@ footer {
 .cart-item { display: flex; flex-wrap: wrap; align-items: center; gap: 0.75rem; padding-block: 0.5rem; border-bottom: 1px solid var(--color-border); }
 .cart-name { flex: 1 1 200px; }
 .cart-item button { min-width: 44px; min-height: 44px; cursor: pointer; }
+.health { margin: 0; padding: 0.25rem var(--gap); font-size: 0.875rem; text-align: center; }
+.health-online { background: #e6f4ea; color: #14532d; }
+.health-offline { background: #fde8e8; color: #7f1d1d; }
+.health-checking { background: #f3f4f6; color: #374151; }

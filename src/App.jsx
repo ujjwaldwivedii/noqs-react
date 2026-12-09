@@ -2,11 +2,15 @@ import { products } from "./data/products";
 import Catalog from "./components/Catalog";
 import { useCart } from "./hooks/useCart";
 import CartSummary from "./components/CartSummary";
+import HealthStatus from "./components/HealthStatus";
+import { useServerHealth } from "./hooks/useServerHealth";
 function App() {
     const { cart, addToCart, decreaseQuantity, removeFromCart, totalItems, totalPrice } = useCart();
+    const health = useServerHealth();
 
   return (
     <>
+    <HealthStatus health={health} />
       <header>
         <p>NoQs</p>
         <button type="button" onClick={() => document.getElementById("cart").scrollIntoView()}>
