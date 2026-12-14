@@ -30,11 +30,7 @@ export function useCheckout() {
     nextStep: () => dispatch({ type: "NEXT" }),
     prevStep: () => dispatch({ type: "BACK" }),
     finish: () => dispatch({ type: "FINISH" }),
-    placeOrder: (summary) =>
-      dispatch({
-        type: "PLACE_ORDER",
-        orderId: "NQ" + Date.now().toString().slice(-6),
-        summary,
-      }),
+        placeOrder: (summary, orderId) =>
+      dispatch({ type: "PLACE_ORDER", orderId, summary }),
   };
 }

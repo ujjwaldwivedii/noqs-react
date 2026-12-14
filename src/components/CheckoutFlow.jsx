@@ -1,4 +1,4 @@
-function CheckoutFlow({ checkout, cart, totalItems, totalPrice, onField, onNext, onBack, onPlace, onClose, onFinish }) {
+function CheckoutFlow({ checkout, cart, totalItems, totalPrice, onField, onNext, onBack, onPlace, onClose, onFinish, submitting }) {
   const { step, form, orderId, summary } = checkout;
   const labels = ["Your details", "Review", "Done"];
 
@@ -72,8 +72,8 @@ function CheckoutFlow({ checkout, cart, totalItems, totalPrice, onField, onNext,
           </p>
           <div className="checkout-actions">
             <button type="button" onClick={onBack}>Back</button>
-            <button type="button" onClick={onPlace} disabled={cart.length === 0}>
-              Place order
+                        <button type="button" onClick={onPlace} disabled={cart.length === 0 || submitting}>
+              {submitting ? "Placing order…" : "Place order"}
             </button>
           </div>
         </div>

@@ -212,3 +212,6 @@ footer {
 .checkout-actions button:first-child:not(:only-child) { color: var(--color-accent); background: #fff; border: 2px solid var(--color-accent); }
 .checkout-actions button:disabled { opacity: 0.5; cursor: not-allowed; }
 .review-list { padding-left: 1.25rem; }
+.status { max-width: 1200px; margin: 0 auto; padding: var(--gap); }
+.search-bar { max-width: 1200px; margin: 0 auto; padding: var(--gap) var(--gap) 0; display: grid; gap: 0.25rem; }
+.search-bar input { padding: 0.75rem 1rem; font: inherit; border: 1px solid #767676; border-radius: 8px; }
